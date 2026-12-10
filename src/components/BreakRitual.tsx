@@ -36,7 +36,6 @@ function makeBranches(f: Pt[]) {
   });
 }
 
-const toPoly = (pts: Pt[]) => pts.map((p) => `${p.x},${p.y}`).join(' ');
 
 export function BreakRitual({ card, onDone }: { card: Card; onDone: () => void }) {
   const meta = CARD_META[card.type];
@@ -44,6 +43,13 @@ export function BreakRitual({ card, onDone }: { card: Card; onDone: () => void }
   const H = (W * 400) / 240;
   const fissure = useMemo(makeFissure, []);
   const branches = useMemo(() => makeBranches(fissure), [fissure]);
+
+  const cardEl = useMemo(() => <SultanCard card={card} width={W} />, [card, W]);
+  const sx = W / 100, sy = H / 100;
+  const px = (pts: Pt[]) => pts.map((p) => `${(p.x * sx).toFixed(1)},${(p.y * sy).toFixed(1)}`).join(' ');
+  const plen = (pts: Pt[]) => pts.slice(1).reduce((n, p, i) => n + Math.hypot((p.x - pts[i].x) * sx, (p.y - pts[i].y) * sy), 0);
+  const fLen = useMemo(() => plen(fissure), [fissure]); // eslint-disable-line react-hooks/exhaustive-deps
+  const bLens = useMemo(() => branches.map((b) => plen(b.pts)), [branches]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const [charge, setCharge] = useState(0);
   const [broken, setBroken] = useState(false);
@@ -67,7 +73,7 @@ export function BreakRitual({ card, onDone }: { card: Card; onDone: () => void }
     let prev = performance.now();
     humRef.current = sfx.hum();
     const loop = (now: number) => {
-      const dt = Math.min(0.05, (now - prev) / 1000);
+      const dt = Math.min(0.1, (now - prev) / 1000);
       prev = now;
       let c = chargeRef.current;
       if (holding.current) c += dt * 0.4;
@@ -159,12 +165,14 @@ export function BreakRitual({ card, onDone }: { card: Card; onDone: () => void }
         if (k <= 0) continue;
         if (p.ember) {
           const hot = Math.max(0, k);
+          // 外晕 + 内核，代替昂贵的 shadowBlur
+          ctx.fillStyle = `rgba(255, 110, 20, ${k * 0.22})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 3.2, 0, Math.PI * 2);
+          ctx.fill();
           ctx.fillStyle = `rgba(255, ${Math.round(120 + 120 * hot)}, ${Math.round(40 * hot)}, ${k})`;
-          ctx.shadowColor = '#ff7a18';
-          ctx.shadowBlur = 8;
         } else {
           ctx.fillStyle = `rgba(110, 100, 95, ${k * 0.8})`;
-          ctx.shadowBlur = 0;
         }
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r * (0.5 + k * 0.5), 0, Math.PI * 2);
@@ -196,7 +204,7 @@ export function BreakRitual({ card, onDone }: { card: Card; onDone: () => void }
     const lp = lastPt.current;
     if (lp) {
       const d = Math.hypot(p.x - lp.x, p.y - lp.y);
-      moveBoost.current += d / 260; // 划过卡面约 2~3 次即可折断
+      moveBoost.current += d / 330; // 纵向完整划过卡面约 3 次可折断
     }
     lastPt.current = p;
     setTrail((t) => [...t.slice(-30), p]);
@@ -208,31 +216,33 @@ export function BreakRitual({ card, onDone }: { card: Card; onDone: () => void }
 
   const leftClip = `polygon(0% 0%, ${fissure.map((p) => `${p.x}% ${p.y}%`).join(', ')}, 0% 100%)`;
   const rightClip = `polygon(100% 0%, ${fissure.map((p) => `${p.x}% ${p.y}%`).join(', ')}, 100% 100%)`;
-  const glowPx = 20 + charge * 60;
 
   const crackOverlay = (
-    <svg className="pointer-events-none absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%"
-      style={{ filter: `drop-shadow(0 0 ${3 + charge * 8}px ${meta.glow}) drop-shadow(0 0 2px #fff)` }}>
-      <polyline points={toPoly(fissure)} fill="none" stroke={meta.glow} strokeWidth={4 + charge * 4} vectorEffect="non-scaling-stroke"
-        pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - charge} opacity={0.55} />
-      <polyline points={toPoly(fissure)} fill="none" stroke="#fffbe8" strokeWidth={1.4 + charge * 1.6} vectorEffect="non-scaling-stroke"
-        pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - charge} />
+    <svg className="pointer-events-none absolute inset-0" viewBox={`0 0 ${W} ${H}`} width={W} height={H}>
+      <polyline points={px(fissure)} fill="none" stroke={meta.glow} strokeWidth={10 + charge * 10} strokeLinejoin="round" opacity={0.18 + charge * 0.2}
+        strokeDasharray={fLen} strokeDashoffset={fLen * (1 - charge)} />
+      <polyline points={px(fissure)} fill="none" stroke={meta.glow} strokeWidth={4 + charge * 3} strokeLinejoin="round" opacity={0.6}
+        strokeDasharray={fLen} strokeDashoffset={fLen * (1 - charge)} />
+      <polyline points={px(fissure)} fill="none" stroke="#fffbe8" strokeWidth={1.5 + charge * 1.5} strokeLinejoin="round"
+        strokeDasharray={fLen} strokeDashoffset={fLen * (1 - charge)} />
       {branches.map((b, i) => {
         const k = Math.max(0, Math.min(1, (charge - b.at) / 0.12));
         return k > 0 ? (
-          <polyline key={i} points={toPoly(b.pts)} fill="none" stroke="#ffe9a8" strokeWidth={1.1} vectorEffect="non-scaling-stroke"
-            pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - k} opacity={0.9} />
+          <g key={i}>
+            <polyline points={px(b.pts)} fill="none" stroke={meta.glow} strokeWidth={4} opacity={0.35} strokeDasharray={bLens[i]} strokeDashoffset={bLens[i] * (1 - k)} />
+            <polyline points={px(b.pts)} fill="none" stroke="#ffe9a8" strokeWidth={1.1} strokeDasharray={bLens[i]} strokeDashoffset={bLens[i] * (1 - k)} />
+          </g>
         ) : null;
       })}
       {trail.length > 1 && (
-        <polyline points={toPoly(trail)} fill="none" stroke="#fff" strokeWidth={2} vectorEffect="non-scaling-stroke" opacity={0.75} strokeLinecap="round" />
+        <polyline points={px(trail)} fill="none" stroke="#fff" strokeWidth={2} opacity={0.7} strokeLinecap="round" strokeLinejoin="round" />
       )}
     </svg>
   );
 
   return (
     <div className="fixed inset-0 z-40 flex flex-col items-center justify-center overflow-hidden bg-black/90 select-none" style={{ touchAction: 'none' }}>
-      <motion.div className="absolute inset-0" style={{ background: `radial-gradient(circle at 50% 50%, ${meta.glow}${Math.round(10 + charge * 50).toString(16).padStart(2, '0')}, transparent 60%)` }} />
+      <div className="absolute inset-0" style={{ background: `radial-gradient(circle at 50% 50%, ${meta.glow}66, transparent 60%)`, opacity: 0.15 + charge * 0.85, willChange: 'opacity' }} />
       <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 z-50 h-full w-full" />
 
       <motion.p className="relative z-10 mb-6 text-center text-lg tracking-[0.4em] text-gold"
@@ -247,25 +257,27 @@ export function BreakRitual({ card, onDone }: { card: Card; onDone: () => void }
               className="relative h-full w-full cursor-crosshair"
               initial={{ scale: 0.4, rotate: -8, opacity: 0 }} animate={{ scale: 1, rotate: 0, opacity: 1 }}
               transition={{ type: 'spring', stiffness: 120, damping: 12 }}
-              style={{ filter: `brightness(${1 + charge * 0.7}) saturate(${1 + charge}) drop-shadow(0 0 ${glowPx}px ${meta.glow})` }}
               onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onPointerLeave={onUp}
             >
-              <SultanCard card={card} width={W} />
+              <div className="pointer-events-none absolute -inset-2 rounded-2xl" style={{ boxShadow: `0 0 70px 18px ${meta.glow}`, opacity: charge, willChange: 'opacity' }} />
+              {cardEl}
+              <div className="pointer-events-none absolute inset-0 rounded-xl bg-white mix-blend-overlay" style={{ opacity: charge * 0.55, willChange: 'opacity' }} />
               {crackOverlay}
             </motion.div>
           ) : (
             <>
               {[{ clip: leftClip, dir: -1 }, { clip: rightClip, dir: 1 }].map(({ clip, dir }) => (
                 <motion.div key={dir} className="absolute inset-0" style={{ clipPath: clip, WebkitClipPath: clip }}
-                  initial={{ x: 0, y: 0, rotate: 0, opacity: 1, filter: 'brightness(2) sepia(0)' }}
+                  initial={{ x: 0, y: 0, rotate: 0, opacity: 1, filter: 'brightness(2.2) sepia(0) grayscale(0)' }}
                   animate={{
                     x: dir * W * 1.1, y: [0, -30, H * 0.5], rotate: dir * 38, opacity: [1, 1, 0.8, 0],
-                    filter: ['brightness(2.2) sepia(0)', 'brightness(1.1) sepia(0.6)', 'brightness(0.4) sepia(1) grayscale(0.6)', 'brightness(0.1) grayscale(1)'],
+                    filter: ['brightness(2.2) sepia(0) grayscale(0)', 'brightness(1.2) sepia(0.5) grayscale(0)', 'brightness(0.6) sepia(1) grayscale(0.5)', 'brightness(0.15) sepia(1) grayscale(1)'],
                   }}
                   transition={{ duration: 2.1, ease: [0.2, 0.7, 0.3, 1] }}>
-                  <SultanCard card={card} width={W} />
-                  <svg className="pointer-events-none absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%">
-                    <polyline points={toPoly(fissure)} fill="none" stroke="#ff8a1e" strokeWidth={6} vectorEffect="non-scaling-stroke" />
+                  {cardEl}
+                  <svg className="pointer-events-none absolute inset-0" viewBox={`0 0 ${W} ${H}`} width={W} height={H}>
+                    <polyline points={px(fissure)} fill="none" stroke="#ff8a1e" strokeWidth={8} strokeLinejoin="round" />
+                    <polyline points={px(fissure)} fill="none" stroke="#fff4d0" strokeWidth={2} strokeLinejoin="round" />
                   </svg>
                 </motion.div>
               ))}

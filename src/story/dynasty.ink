@@ -135,6 +135,10 @@ VAR last_method = "正道"
 // ───────────────────────── 入口 ─────────────────────────
 
 === dawn ===
+// 非流血之夜有四成概率改播宫廷日常，让王朝生活更有层次
+{ not (last_success and last_card == "kill") and RANDOM(1, 10) <= 4:
+    -> court_pick
+}
 { last_success and last_card == "kill":
     -> kill_branch
 }
@@ -444,7 +448,7 @@ VAR last_method = "正道"
 金子的余温 # title:金子的余温
 清晨，当铺门口排起了长队。有人认出队尾那个抱着锦盒的身影，正是{name_of(t)}的家仆。
 { last_method != "正道":
-    放债的犹太商人说，这笔账是「{last_method}」做出来的，利息比沙漠的太阳还毒。
+    放债的银商说，这笔账是「{last_method}」做出来的，利息比沙漠的太阳还毒。
 }
 { alive(t):
     { t:

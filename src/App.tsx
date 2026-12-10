@@ -4,6 +4,7 @@ import type { Card, CharId, Chronicle } from './types';
 import { aliveIds, useWorld } from './store/world';
 import { pickCandidates } from './engine/karma';
 import { buildOutcome } from './engine/chronicle';
+import { drawCard } from './data/cards';
 import { loadLLM, type LLMSettings } from './engine/judge-llm';
 import type { Session } from './engine/session';
 import { Header } from './components/Header';
@@ -19,7 +20,18 @@ import { GameOver } from './components/GameOver';
 
 type Phase = 'draw' | 'choose' | 'banquet' | 'ritual' | 'chronicle' | 'dawn' | 'over';
 
+/** ?ritual 直达折卡仪式，方便调试手感 */
+function RitualDemo() {
+  const [card, setCard] = useState(() => drawCard());
+  return <BreakRitual key={card.uid} card={card} onDone={() => setCard(drawCard())} />;
+}
+
 export default function App() {
+  if (new URLSearchParams(location.search).has('ritual')) return <RitualDemo />;
+  return <Game />;
+}
+
+function Game() {
   const { world, record, reset, applyOmen, consumeOmen } = useWorld();
   const isOver = world.wrath >= 3 || aliveIds(world).length < 3;
   const [phase, setPhase] = useState<Phase>(isOver ? 'over' : 'draw');

@@ -34,6 +34,7 @@ export function Dawn({ world, onEffect, onDone }: { world: World; onEffect: (fx:
       const text = (story.Continue() ?? '').trim();
       const t = parseTags(story.currentTags);
       if (t.title) setTitle(t.title);
+      if (t.title && text === t.title) continue; // 标题行不重复显示
       const fxText = t.effects.map((fx) => { onEffect(fx); return describe(fx); }).filter(Boolean).join(' · ');
       if (text || fxText) out.push({ text, speaker: t.speaker, fx: fxText || undefined });
     }
