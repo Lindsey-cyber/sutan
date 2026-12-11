@@ -62,7 +62,7 @@ export function SultanCard({ card, width = 220, className = '', back = false }: 
         <path d="M 26 304 L 214 304 L 204 320 L 214 336 L 26 336 L 36 320 Z" fill="#0B090C" stroke={`url(#${gid}-gold)`} strokeWidth={1.2} />
         <text x={120} y={326} textAnchor="middle" fontFamily="Noto Serif SC, serif" fontWeight={900} fontSize={17} fill="#f3e3a6" letterSpacing={2}>{m.name}·{card.title}</text>
         {/* 品级 */}
-        <text x={120} y={358} textAnchor="middle" fontFamily="Noto Serif SC, serif" fontSize={11} fill={r.color} letterSpacing={6}>{r.name}密旨</text>
+        <text x={120} y={358} textAnchor="middle" fontFamily="Noto Serif SC, serif" fontSize={11} fill={r.color} letterSpacing={6}>{r.name}{PACK.sigil === 'east' ? '密诏' : '密旨'}</text>
         <g transform="translate(120 372)">
           {Array.from({ length: layers }).map((_, i) => (
             <path key={i} transform={`translate(${(i - (layers - 1) / 2) * 14} 0)`} d="M 0 -5 L 4 0 L 0 5 L -4 0 Z" fill={r.color} />
