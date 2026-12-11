@@ -135,6 +135,17 @@ EDIT_TEMPLATE = (
 )
 
 
+# DeepSeek 写的 prompt（python write_prompts.py 生成）优先于上面手写的版本
+_PJ = ROOT / "prompts.json"
+if _PJ.exists():
+    import json
+    for _n, _p in json.loads(_PJ.read_text(encoding="utf-8")).items():
+        if _n in BASE and _p.get("prompt"):
+            BASE[_n] = (BASE[_n][0], _p["prompt"])
+        if _n in EXPRESSIONS:
+            EXPRESSIONS[_n] = {k: _p[k] for k in ("angry", "tender") if _p.get(k)} or EXPRESSIONS[_n]
+
+
 def save(b64: str, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(base64.b64decode(b64))
