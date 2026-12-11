@@ -1,4 +1,5 @@
 import { MOODS, type Mood } from '../types';
+import { T } from '../data/active';
 import { CHAR_MAP } from '../data/characters';
 import { CARD_META, RANK_META } from '../data/cards';
 import { relatedTo, REL_LABEL } from './karma';
@@ -27,7 +28,7 @@ function systemPrompt(s: Session) {
   const meta = CARD_META[s.card.type];
   const rels = ch.relations.map((r) => `${CHAR_MAP[r.to].name}是其${REL_LABEL[r.kind]}`).join('；');
   const who = relatedTo(s.target).map((r) => CHAR_MAP[r.id].name).join('、');
-  return `你是暗黑宫廷权谋游戏《苏丹宴会》的裁判兼角色扮演者。风格：波斯细密画式的暗黑宫廷、《一千零一夜》式的荒诞与残酷。成人向，情欲可以浓烈暧昧，但不直接描写性行为过程；暴力冷峻不猎奇。
+  return `你是${T.lore}中的裁判兼角色扮演者。成人向，情欲可以浓烈暧昧，但不直接描写性行为过程；暴力冷峻不猎奇。
 
 你扮演：${ch.name}（${ch.title}，人称「${ch.epithet}」）。${ch.desc}
 人际：${rels}。与其有牵连者：${who || '无'}。
@@ -35,7 +36,7 @@ function systemPrompt(s: Session) {
 当前情绪：${s.mood}。
 因果：${s.karma.hints.join('；') || '与玩家素无瓜葛'}。
 
-玩家今夜持有【${meta.name}卡·${RANK_META[s.card.rank].name}·${s.card.title}】，密旨：${meta.decree}
+玩家（${T.playerRole}）今夜持有【${meta.name}卡·${RANK_META[s.card.rank].name}·${s.card.title}】，密旨：${meta.decree}
 当前欲望达成进度 ${s.progress}%，剩余 ${s.roundsLeft} 回合。
 
 裁判规则：

@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
+import { T, PACK } from '../data/active';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CharId, World } from '../types';
 import { CHAR_MAP } from '../data/characters';
@@ -11,7 +12,7 @@ interface Line { text: string; speaker?: CharId; fx?: string }
 interface Choice { index: number; text: string }
 
 function describe(fx: InkEffect): string | undefined {
-  if (fx.wrath) return fx.wrath < 0 ? '苏丹的怒火平息了一分' : '苏丹的怒火又添一道';
+  if (fx.wrath) return fx.wrath < 0 ? `${T.wrath}平息了一分` : `${T.wrath}又添一道`;
   if (fx.bonus) return `${CHAR_MAP[fx.bonus[0]].name}：下次夜宴开局 ${fx.bonus[1] >= 0 ? '+' : ''}${fx.bonus[1]}%`;
   if (fx.hint) return `${CHAR_MAP[fx.hint[0]].name}：埋下了新的因果`;
 }
@@ -65,7 +66,7 @@ export function Dawn({ world, onEffect, onDone }: { world: World; onEffect: (fx:
     <div className="flex justify-center px-3 py-6">
       <motion.div className="gold-frame w-full max-w-2xl rounded-lg bg-[#100d12]/95 p-6"
         initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-        <p className="text-center text-xs tracking-[0.6em] text-gold/60">第 {world.day} 日 · 黎明幕间</p>
+        <p className="text-center text-xs tracking-[0.6em] text-gold/60">第 {world.day} 日 · {T.dawnLabel}</p>
         <h2 className="gold-text mt-1 text-center text-2xl font-black tracking-widest">{title}</h2>
         <Ornament className="my-4 w-full" />
         <div className="space-y-3">
@@ -89,7 +90,7 @@ export function Dawn({ world, onEffect, onDone }: { world: World; onEffect: (fx:
           {choices.map((c) => (
             <button key={c.index} className="rounded border border-gold/40 bg-gold/5 px-4 py-2 text-left hover:bg-gold/15" onClick={() => choose(c)}>{c.text}</button>
           ))}
-          {ended && <button className="btn-gold mx-auto mt-2 rounded px-10 py-2.5 tracking-[0.4em]" onClick={() => { sfx.click(); onDone(); }}>夜幕降临</button>}
+          {ended && <button className="btn-gold mx-auto mt-2 rounded px-10 py-2.5 tracking-[0.4em]" onClick={() => { sfx.click(); onDone(); }}>{T.nightfall}</button>}
         </div>
         <div ref={bottom} />
       </motion.div>

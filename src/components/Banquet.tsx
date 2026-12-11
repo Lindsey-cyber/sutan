@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
+import { T, PACK } from '../data/active';
 import { useEffect, useRef, useState } from 'react';
 import type { Card, CharId, DialogueLine, StrategyOption, World } from '../types';
 import { CHAR_MAP } from '../data/characters';
@@ -28,7 +29,7 @@ function initSession(world: World, card: Card, target: CharId): Session {
     roundsLeft: rounds, roundsTotal: rounds, usedOptions: [], offered: [],
     mood: karma.opening === 'vengeful' ? '愤怒' : karma.opening === 'wary' ? '警惕' : karma.opening === 'desire' ? '迷乱' : c.defaultMood,
     log: [
-      { who: 'sys', text: `烛火摇曳。你袖藏【${CARD_META[card.type].name}卡】入席，${c.name}坐在长桌对面。` },
+      { who: 'sys', text: T.firstLine(CARD_META[card.type].name, c.name) },
       ...karma.hints.map((h) => ({ who: 'sys' as const, text: h })),
       { who: 'npc', text: opening },
     ],
@@ -87,15 +88,15 @@ export function Banquet({ world, card, target, llm, onEnd }: Props) {
       log: [
         ...withYou.log, ...extra,
         { who: 'npc', text: r.reply },
-        { who: 'sys', text: `${r.heretic ? `✦ 邪道「${r.heretic.tag}」 ` : ''}${r.delta >= 0 ? '苏丹卡的裂痕加深' : '苏丹卡竟在愈合'} ${r.delta >= 0 ? '+' : ''}${r.delta}%${r.source === 'llm' ? ' · LLM' : ''}`, delta: r.delta },
+        { who: 'sys', text: `${r.heretic ? `✦ 邪道「${r.heretic.tag}」 ` : ''}${r.delta >= 0 ? `${T.card}的裂痕加深` : `${T.card}竟在愈合`} ${r.delta >= 0 ? '+' : ''}${r.delta}%${r.source === 'llm' ? ' · LLM' : ''}`, delta: r.delta },
       ],
     };
     if (progress >= 100) {
-      next.log.push({ who: 'sys', text: '袖中的苏丹卡开始剧烈震颤——欲望已然达成。' });
+      next.log.push({ who: 'sys', text: T.trembling });
       setS(next); setEnded(true);
       setTimeout(() => onEnd(next, true), 1600);
     } else if (next.roundsLeft <= 0) {
-      next.log.push({ who: 'sys', text: '更漏滴尽。宴席散了，苏丹卡完好无损——苏丹在等你的交代。' });
+      next.log.push({ who: 'sys', text: T.timeout });
       setS(next); setEnded(true);
       setTimeout(() => onEnd(next, false), 1800);
     } else {
@@ -115,7 +116,7 @@ export function Banquet({ world, card, target, llm, onEnd }: Props) {
           剩余回合数：<b className="text-gold text-lg">{s.roundsLeft}</b><span className="text-parchment/50"> / {s.roundsTotal}</span>
         </div>
         <div className="flex min-w-[220px] flex-1 items-center gap-3">
-          <span className="shrink-0 text-xs text-parchment/60">苏丹卡折断进度</span>
+          <span className="shrink-0 text-xs text-parchment/60">{T.progress}</span>
           <div className="relative h-4 flex-1 overflow-hidden rounded-sm border border-gold/50 bg-black">
             <motion.div className="absolute inset-y-0 left-0" style={{ background: `linear-gradient(90deg, ${meta.frame}, #D4AF37, #fff3c4)` }}
               animate={{ width: `${s.progress}%` }} transition={{ type: 'spring', stiffness: 80, damping: 14 }} />
@@ -182,7 +183,7 @@ export function Banquet({ world, card, target, llm, onEnd }: Props) {
         </div>
         <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); act(); }}>
           <input value={input} onChange={(e) => setInput(e.target.value)} disabled={busy || ended} maxLength={120}
-            placeholder={`或自由发挥，秀出你的邪道话术……（例：「${meta.type === 'kill' ? '这杯毒酒，你自己喝，还是我请苏丹赏你？' : meta.type === 'luxury' ? '我出你全部家产十倍的价，买你今夜破产' : meta.type === 'lust' ? '为我背叛他，今夜帷幔只为你落下' : '当着全城的面，向你的奴隶跪下'}」）`}
+            placeholder={`或自由发挥，秀出你的邪道话术……（例：「${meta.example}」）`}
             className="flex-1 rounded border border-gold/30 bg-black/60 px-3 py-2 text-sm text-parchment outline-none placeholder:text-parchment/30 focus:border-gold" />
           <button type="submit" disabled={busy || ended || !input.trim()} className="btn-gold rounded px-5 text-sm tracking-widest">出招</button>
         </form>

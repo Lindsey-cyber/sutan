@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { T, PACK } from '../data/active';
 import { useState } from 'react';
 import type { Card } from '../types';
 import { drawCard, CARD_META, RANK_META } from '../data/cards';
@@ -20,7 +21,7 @@ export function DrawStage({ day, onDrawn, onProceed, card }: { day: number; card
 
   return (
     <div className="flex flex-col items-center gap-6 py-6">
-      <p className="text-center text-sm tracking-[0.3em] text-parchment/60">— 第 {day} 夜 · 宫门落锁 —</p>
+      <p className="text-center text-sm tracking-[0.3em] text-parchment/60">— 第 {day} 夜 · {T.nightGate} —</p>
       <div style={{ perspective: 1200 }}>
         <motion.div
           className="relative cursor-pointer"
@@ -39,16 +40,16 @@ export function DrawStage({ day, onDrawn, onProceed, card }: { day: number; card
         </motion.div>
       </div>
       {!card ? (
-        <button className="btn-gold rounded px-8 py-3 text-lg tracking-[0.4em]" onClick={open}>开启今日苏丹密旨</button>
+        <button className="btn-gold rounded px-8 py-3 text-lg tracking-[0.4em]" onClick={open}>{T.openDecree}</button>
       ) : (
         <motion.div className="flex max-w-md flex-col items-center gap-4 text-center" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1 }}>
           <div>
             <div className="text-lg"><span style={{ color: CARD_META[card.type].glow }}>【{CARD_META[card.type].name}卡】</span>
               <span className="text-parchment/70"> · {RANK_META[card.rank].name}</span></div>
-            <p className="mt-2 text-parchment/90">苏丹以朱砂写下：<b className="text-red-300">「{card.decree}」</b></p>
-            <p className="mt-1 text-xs text-parchment/50">{RANK_META[card.rank].rounds} 回合之内必须完成 · 否则苏丹将降下怒火</p>
+            <p className="mt-2 text-parchment/90">{T.decreeWrite}：<b className="text-red-300">「{card.decree}」</b></p>
+            <p className="mt-1 text-xs text-parchment/50">{RANK_META[card.rank].rounds} 回合之内必须完成 · 否则将招致{T.wrath}</p>
           </div>
-          <button className="btn-gold rounded px-8 py-2.5 tracking-[0.3em]" onClick={() => { sfx.click(); onProceed(); }}>召见今夜宾客</button>
+          <button className="btn-gold rounded px-8 py-2.5 tracking-[0.3em]" onClick={() => { sfx.click(); onProceed(); }}>{T.summon}</button>
         </motion.div>
       )}
     </div>

@@ -1,4 +1,5 @@
 import type { Card } from '../types';
+import { T, PACK } from '../data/active';
 import { CARD_META, RANK_META } from '../data/cards';
 import { Sigil } from './Sigil';
 
@@ -45,7 +46,7 @@ export function SultanCard({ card, width = 220, className = '', back = false }: 
           </g>
         ))}
         {/* 罗马数字 */}
-        <text x={120} y={46} textAnchor="middle" fontFamily="Cinzel, serif" fontSize={20} fill={`url(#${gid}-gold)`} letterSpacing={4}>{m.numeral}</text>
+        <text x={120} y={46} textAnchor="middle" fontFamily={PACK.sigil === 'east' ? '"Ma Shan Zheng", "Noto Serif SC", serif' : 'Cinzel, serif'} fontSize={PACK.sigil === 'east' ? 22 : 20} fill={`url(#${gid}-gold)`} letterSpacing={4}>{m.numeral}</text>
         <path d="M 70 54 L 170 54" stroke={`url(#${gid}-gold)`} strokeWidth={0.8} />
         {/* 拱门 */}
         <path d="M 40 290 L 40 140 Q 40 70 120 66 Q 200 70 200 140 L 200 290 Z" fill={`url(#${gid}-arch)`} stroke={`url(#${gid}-gold)`} strokeWidth={1.4} />
@@ -55,7 +56,7 @@ export function SultanCard({ card, width = 220, className = '', back = false }: 
           <path key={i} transform={`translate(${x} ${y}) scale(${0.6 + (i % 3) * 0.25})`} d="M 0 -5 L 1.2 -1.2 L 5 0 L 1.2 1.2 L 0 5 L -1.2 1.2 L -5 0 L -1.2 -1.2 Z" fill="#f6e7a8" opacity={0.8} />
         ))}
         <g transform="translate(120 186) scale(1.15)">
-          <Sigil type={card.type} color={m.frame} glow={m.glow} />
+          <Sigil type={card.type} color={m.frame} glow={m.glow} east={PACK.sigil === 'east'} />
         </g>
         {/* 卡名横幅 */}
         <path d="M 26 304 L 214 304 L 204 320 L 214 336 L 26 336 L 36 320 Z" fill="#0B090C" stroke={`url(#${gid}-gold)`} strokeWidth={1.2} />
@@ -94,7 +95,7 @@ export function CardBack({ width = 220, className = '' }: { width?: number; clas
         ))}
         <path d="M 120 168 L 132 196 L 120 232 L 108 196 Z" fill="url(#cb-gold)" />
         <path d="M 96 190 Q 120 150 144 190" fill="none" stroke="url(#cb-gold)" strokeWidth={1.5} />
-        <text x={120} y={300} textAnchor="middle" fontFamily="Noto Serif SC, serif" fontSize={14} fill="#D4AF37" letterSpacing={8}>苏丹密旨</text>
+        <text x={120} y={300} textAnchor="middle" fontFamily="Noto Serif SC, serif" fontSize={14} fill="#D4AF37" letterSpacing={8}>{T.decree}</text>
       </svg>
     </div>
   );

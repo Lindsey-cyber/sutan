@@ -1,8 +1,8 @@
 import { useCallback, useState } from 'react';
+import { PACK } from '../data/active';
 import type { CharId, CharStatus, Chronicle, World, WorldEvent } from '../types';
 import { CHARACTERS } from '../data/characters';
 
-const KEY = 'sultan-banquet-world-v1';
 
 export function freshWorld(): World {
   return {
@@ -17,7 +17,7 @@ export function freshWorld(): World {
 
 export function loadWorld(): World {
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = localStorage.getItem(PACK.storageKey);
     if (!raw) return freshWorld();
     const w = JSON.parse(raw) as World;
     const base = freshWorld();
@@ -28,7 +28,7 @@ export function loadWorld(): World {
 }
 
 export function saveWorld(w: World) {
-  localStorage.setItem(KEY, JSON.stringify(w));
+  localStorage.setItem(PACK.storageKey, JSON.stringify(w));
 }
 
 export const aliveIds = (w: World) => CHARACTERS.filter((c) => w.status[c.id].state !== 'dead').map((c) => c.id);

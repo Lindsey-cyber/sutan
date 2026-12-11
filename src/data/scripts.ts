@@ -1,5 +1,8 @@
-import type { CharacterScript, CharId } from '../types';
-import { SCRIPTS_A } from './script-a';
-import { SCRIPTS_B } from './script-b';
+import type { CharacterScript } from '../types';
 
-export const SCRIPTS: Record<CharId, CharacterScript> = { ...SCRIPTS_A, ...SCRIPTS_B };
+/** 当前世界的剧本：ESM 实时绑定，由 installPack 切换 */
+export let SCRIPTS: Record<string, CharacterScript> = {};
+
+export function installScripts(s: Record<string, CharacterScript>) {
+  SCRIPTS = s;
+}

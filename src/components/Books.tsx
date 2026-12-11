@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { T, PACK } from '../data/active';
 import type { World } from '../types';
 import { CHARACTERS, CHAR_MAP } from '../data/characters';
 import { CARD_META, RANK_META } from '../data/cards';
@@ -11,7 +12,7 @@ export function Codex({ world, open, onClose }: { world: World; open: boolean; o
   const broken = world.chronicles.filter((c) => c.success);
   const byType = (['kill', 'lust', 'luxury', 'conquer'] as const).map((t) => ({ t, n: broken.filter((c) => c.card.type === t).length }));
   return (
-    <Drawer open={open} onClose={onClose} title="断卡图鉴">
+    <Drawer open={open} onClose={onClose} title={T.codex}>
       <div className="mb-4 grid grid-cols-4 gap-2 text-center text-sm">
         {byType.map(({ t, n }) => (
           <div key={t} className="rounded border py-2" style={{ borderColor: CARD_META[t].frame }}>
@@ -19,7 +20,7 @@ export function Codex({ world, open, onClose }: { world: World; open: boolean; o
           </div>
         ))}
       </div>
-      {!world.chronicles.length && <p className="text-center text-parchment/50">尚无断卡。今夜，去折断第一张吧。</p>}
+      {!world.chronicles.length && <p className="text-center text-parchment/50">{T.noBroken}</p>}
       <div className="space-y-3">
         {[...world.chronicles].reverse().map((c, i) => (
           <button key={i} className={`flex w-full gap-3 rounded border p-2 text-left ${c.success ? 'border-gold/30 hover:bg-gold/5' : 'border-red-900/60 bg-red-950/20'}`} onClick={() => setSel(sel === i ? null : i)}>
@@ -38,7 +39,7 @@ export function Codex({ world, open, onClose }: { world: World; open: boolean; o
 
 export function Ledger({ world, open, onClose }: { world: World; open: boolean; onClose: () => void }) {
   return (
-    <Drawer open={open} onClose={onClose} title="王朝生死簿">
+    <Drawer open={open} onClose={onClose} title={T.ledger}>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {CHARACTERS.map((c) => {
           const st = world.status[c.id];
@@ -55,11 +56,11 @@ export function Ledger({ world, open, onClose }: { world: World; open: boolean; 
         })}
       </div>
       <h3 className="mb-2 mt-6 border-b border-gold/20 pb-1 text-gold">编年</h3>
-      {!world.events.length && <p className="text-sm text-parchment/50">王朝尚且太平。</p>}
+      {!world.events.length && <p className="text-sm text-parchment/50">{T.peace}</p>}
       <ol className="space-y-1 text-sm">
         {world.events.map((e, i) => (
           <li key={i} className={e.killed ? 'text-red-300' : e.success ? 'text-parchment/80' : 'text-parchment/45'}>
-            第{e.day}夜 · {CARD_META[e.card].name}卡 → {CHAR_MAP[e.target].name}：{e.success ? (e.killed ? `身死（${e.method}）` : `达成（${e.method}）`) : '失败，苏丹震怒'}
+            第{e.day}夜 · {CARD_META[e.card].name}卡 → {CHAR_MAP[e.target].name}：{e.success ? (e.killed ? `身死（${e.method}）` : `达成（${e.method}）`) : `失败，${T.sovereign}震怒`}
           </li>
         ))}
       </ol>

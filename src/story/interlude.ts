@@ -1,24 +1,24 @@
 import { Compiler, Story } from 'inkjs/full';
+import { PACK } from '../data/active';
 import type { CharId, World } from '../types';
 import { CHARACTERS } from '../data/characters';
-import inkSource from './dynasty.ink?raw';
 
-let compiled: string | null = null;
+const compiled = new Map<string, string>();
 
 /** 运行时编译一次 Ink 源码，之后复用 JSON */
 function storyJson() {
-  if (!compiled) {
-    const story = new Compiler(inkSource).Compile();
-    compiled = story.ToJson() ?? '';
+  if (!compiled.has(PACK.id)) {
+    const story = new Compiler(PACK.ink).Compile();
+    compiled.set(PACK.id, story.ToJson() ?? '');
   }
-  return compiled;
+  return compiled.get(PACK.id)!;
 }
 
 export interface InkEffect { wrath?: number; bonus?: [CharId, number]; hint?: [CharId, string] }
 
-const IDS = new Set<string>(CHARACTERS.map((c) => c.id));
 
 export function parseTags(tags: string[] | null) {
+  const IDS = new Set<string>(CHARACTERS.map((c) => c.id));
   const out: { speaker?: CharId; title?: string; effects: InkEffect[] } = { effects: [] };
   for (const raw of tags ?? []) {
     const t = raw.trim();

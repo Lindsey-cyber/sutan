@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { T, PACK } from '../data/active';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Card } from '../types';
 import { CARD_META } from '../data/cards';
@@ -247,7 +248,7 @@ export function BreakRitual({ card, onDone }: { card: Card; onDone: () => void }
 
       <motion.p className="relative z-10 mb-6 text-center text-lg tracking-[0.4em] text-gold"
         initial={{ opacity: 0, y: -10 }} animate={{ opacity: broken ? 0 : 1, y: 0 }}>
-        折 卡 仪 式
+        {T.ritual}
       </motion.p>
 
       <div ref={shakeRef} className="relative z-10">
@@ -299,7 +300,7 @@ export function BreakRitual({ card, onDone }: { card: Card; onDone: () => void }
           </>
         ) : (
           <motion.p className="gold-text text-2xl font-black tracking-[0.5em]" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.5 }}>
-            密旨已成灰
+            {T.ashes}
           </motion.p>
         )}
       </div>

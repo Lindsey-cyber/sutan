@@ -1,4 +1,5 @@
 import type { CharStatus, Chronicle, World, WorldEvent } from '../types';
+import { T } from '../data/active';
 import { CHAR_MAP } from '../data/characters';
 import { CARD_META, RANK_META } from '../data/cards';
 import { SCRIPTS } from '../data/scripts';
@@ -26,7 +27,7 @@ export function buildOutcome(world: World, s: Session, success: boolean) {
     if (killed && s.card.type !== 'kill') text += `\n\n${ch.name}没能看见第二天的日出。`;
     if (killed) {
       status = { state: 'dead', day: world.day, cause: `${meta.name}卡·${method}` };
-      consequences.push(`☠ ${ch.name}之名被朱笔勾去，载入《王朝生死簿》。`);
+      consequences.push(`☠ ${ch.name}之名被朱笔勾去，载入《${T.ledger}》。`);
       related.forEach((r) => {
         const lbl = REL_LABEL[r.kind];
         if (r.kind === 'enemy') consequences.push(`${CHAR_MAP[r.id].name}失去了政敌，暗自举杯，也开始畏惧你。`);
@@ -44,13 +45,13 @@ export function buildOutcome(world: World, s: Session, success: boolean) {
     if (s.heretic) consequences.push(`✦ 邪道成就：「${s.heretic.tag}」`);
   } else {
     text = script.wrath;
-    consequences.push(`苏丹的怒火印记 +1（${world.wrath + 1} / 3）。满三道，你的头颅将挂上城门。`);
+    consequences.push(T.wrathMark(world.wrath + 1));
     consequences.push(`${ch.name}知道了你今夜的图谋，往后更难对付。`);
   }
 
   const chron: Chronicle = {
     day: world.day, card: s.card, target: s.target, success, method,
-    title: success ? `第${world.day}夜 · ${meta.name}·${s.card.title}` : `第${world.day}夜 · 苏丹的怒火`,
+    title: success ? `第${world.day}夜 · ${meta.name}·${s.card.title}` : `第${world.day}夜 · ${T.wrath}`,
     text, consequences,
   };
   return { ev, chron, status, rank: RANK_META[s.card.rank].name };

@@ -61,6 +61,54 @@ const HEADWEAR: Record<Character['headwear'], (c: string, a: string) => ReactEle
       <path d="M 74 86 L 90 88 M 110 88 L 126 86" stroke="#0a0a0a" strokeWidth={3} />
     </g>
   ),
+  phoenix: (c, a) => (
+    <g>
+      {/* 凤冠：高髻、凤翅、垂珠 */}
+      <path d="M 70 64 Q 72 30 100 24 Q 128 30 130 64 Q 116 52 100 52 Q 84 52 70 64 Z" fill="#120a0f" />
+      <path d="M 74 50 Q 100 22 126 50" stroke={a} strokeWidth={3} fill="none" />
+      <path d="M 100 22 L 108 8 L 100 14 L 92 8 Z" fill={a} />
+      <path d="M 126 46 Q 150 30 160 42 Q 146 42 140 54 Z" fill={a} opacity={0.9} />
+      <path d="M 74 46 Q 50 30 40 42 Q 54 42 60 54 Z" fill={a} opacity={0.9} />
+      {[78, 89, 100, 111, 122].map((x, i) => <circle key={i} cx={x} cy={44 - (i === 2 ? 10 : i % 2 ? 6 : 2)} r={2.6} fill={i % 2 ? c : a} />)}
+      {[64, 136].map((x) => <g key={x}>{[0, 8, 16, 24].map((d) => <circle key={d} cx={x} cy={64 + d} r={1.8} fill={a} />)}</g>)}
+      <path d="M 66 70 Q 56 120 64 160 M 134 70 Q 144 120 136 160" stroke="#120a0f" strokeWidth={12} fill="none" strokeLinecap="round" />
+      <circle cx={100} cy={72} r={2.2} fill="#dc2626" />
+    </g>
+  ),
+  futou: (c, a) => (
+    <g>
+      {/* 展脚幞头：两侧长翅 */}
+      <path d="M 66 66 Q 64 32 100 30 Q 136 32 134 66 Z" fill="#0c0a09" stroke={a} strokeWidth={1} />
+      <path d="M 76 40 Q 100 22 124 40 L 124 50 L 76 50 Z" fill="#0c0a09" />
+      <path d="M 132 52 L 196 46 L 196 52 L 132 60 Z" fill="#0c0a09" stroke={a} strokeWidth={0.8} />
+      <path d="M 68 52 L 4 46 L 4 52 L 68 60 Z" fill="#0c0a09" stroke={a} strokeWidth={0.8} />
+      <path d="M 82 112 Q 100 136 118 112 Q 112 126 100 128 Q 88 126 82 112" fill="#1a120a" />
+      <path d="M 96 128 L 100 146 L 104 128" fill="#1a120a" />
+    </g>
+  ),
+  daoguan: (c, a) => (
+    <g>
+      {/* 道髻 + 莲花冠 + 横簪 */}
+      <path d="M 68 70 Q 66 40 100 36 Q 134 40 132 70 Q 116 58 100 58 Q 84 58 68 70 Z" fill="#141018" />
+      <ellipse cx={100} cy={34} rx={14} ry={10} fill="#141018" />
+      <path d="M 88 34 Q 92 18 100 26 Q 108 18 112 34 Z" fill={a} />
+      <path d="M 70 30 L 130 30" stroke={a} strokeWidth={2.2} />
+      <circle cx={130} cy={30} r={3} fill={a} />
+      <path d="M 86 116 Q 100 150 114 116 Q 112 134 100 140 Q 88 134 86 116" fill="#d6d3d1" opacity={0.7} />
+      <path d="M 52 150 Q 70 140 82 150 M 118 150 Q 130 140 148 150" stroke={c} strokeWidth={3} fill="none" />
+    </g>
+  ),
+  jadecrown: (c, a) => (
+    <g>
+      {/* 束发玉冠 + 横簪 */}
+      <path d="M 66 70 Q 64 38 100 34 Q 136 38 134 70 Q 118 58 100 58 Q 82 58 66 70 Z" fill="#120a0a" />
+      <path d="M 88 38 L 90 22 Q 100 16 110 22 L 112 38 Z" fill={a} stroke="#7a5c15" strokeWidth={1} />
+      <path d="M 92 30 L 108 30" stroke={c} strokeWidth={2} />
+      <path d="M 72 28 L 128 28" stroke="#e7e5e4" strokeWidth={2} />
+      <circle cx={72} cy={28} r={2.5} fill={c} />
+      <path d="M 134 70 Q 142 110 136 150" stroke="#120a0a" strokeWidth={8} fill="none" strokeLinecap="round" />
+    </g>
+  ),
   mask: (c, a) => (
     <g>
       <path d="M 62 64 Q 64 30 100 30 Q 136 30 138 64 Q 120 50 100 52 Q 80 50 62 64 Z" fill={c} stroke={a} strokeWidth={1} />

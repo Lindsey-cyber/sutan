@@ -7,7 +7,8 @@ export type Mood =
 
 export const MOODS: Mood[] = ['冷漠', '警惕', '动摇', '恐惧', '愤怒', '迷乱', '贪婪', '屈服', '绝望', '傲慢', '戏谑', '悲恸'];
 
-export type CharId = 'selena' | 'jafar' | 'batu' | 'orion' | 'kyle' | 'layla' | 'turan' | 'mihr';
+/** 角色 id：每个世界包各自定义（苏丹宴会：selena…；九重夜宴：zhaohua…） */
+export type CharId = string;
 
 export type RelationKind = 'spouse' | 'lover' | 'lord' | 'retainer' | 'ally' | 'mentor' | 'student' | 'enemy' | 'master' | 'spy';
 
@@ -26,7 +27,8 @@ export interface Character {
   affinity: Record<CardType, number>;
   relations: Relation[];
   palette: { main: string; accent: string };
-  headwear: 'tiara' | 'turban' | 'helmet' | 'hood' | 'crown' | 'veil' | 'cap' | 'mask';
+  headwear: 'tiara' | 'turban' | 'helmet' | 'hood' | 'crown' | 'veil' | 'cap' | 'mask'
+    | 'phoenix' | 'futou' | 'daoguan' | 'jadecrown';
 }
 
 /** 预设策略选项（剧本数据） */
@@ -65,7 +67,7 @@ export interface CharacterScript {
   reactions: { miss: string[]; hit: string[]; crit: string[]; backfire: string[] };
   /** 欲望达成后的秘闻录结局（每种卡一段 80~160 字），{method} 为手段名 */
   endings: Record<CardType, string>;
-  /** 4 轮未达成，苏丹降怒时这个角色的收场，60~120 字 */
+  /** 回合耗尽未达成，君主降怒时这个角色的收场，60~120 字 */
   wrath: string;
 }
 
@@ -111,7 +113,7 @@ export interface World {
   events: WorldEvent[];
   status: Record<CharId, CharStatus>;
   chronicles: Chronicle[];
-  wrath: number; // 苏丹怒火印记，满 3 即你被处决
+  wrath: number; // 君主怒火印记，满 3 即你被处决
   /** Ink 幕间剧情留下的伏笔：下次遇到该角色时生效 */
   omens: Partial<Record<CharId, { hint?: string; bonus?: number }>>;
 }

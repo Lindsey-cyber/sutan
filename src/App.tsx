@@ -16,6 +16,9 @@ import { ChronicleView } from './components/ChronicleView';
 import { Dawn } from './components/Dawn';
 import { Codex, Ledger } from './components/Books';
 import { Settings } from './components/Settings';
+import { Gate } from './components/Gate';
+import { installPack, rememberPack, savedPackId } from './worlds';
+import { T } from './data/active';
 import { GameOver } from './components/GameOver';
 
 type Phase = 'draw' | 'choose' | 'banquet' | 'ritual' | 'chronicle' | 'dawn' | 'over';
@@ -27,11 +30,15 @@ function RitualDemo() {
 }
 
 export default function App() {
+  const [packId, setPackId] = useState<string | null>(savedPackId);
   if (new URLSearchParams(location.search).has('ritual')) return <RitualDemo />;
-  return <Game />;
+  if (!packId) {
+    return <Gate onPick={(id) => { installPack(id); rememberPack(id); setPackId(id); }} />;
+  }
+  return <Game key={packId} onGate={() => setPackId(null)} />;
 }
 
-function Game() {
+function Game({ onGate }: { onGate: () => void }) {
   const { world, record, reset, applyOmen, consumeOmen } = useWorld();
   const isOver = world.wrath >= 3 || aliveIds(world).length < 3;
   const [phase, setPhase] = useState<Phase>(isOver ? 'over' : 'draw');
@@ -64,7 +71,7 @@ function Game() {
   };
 
   const doReset = () => {
-    if (!window.confirm('确定要重置王朝时间线吗？所有死者将复生，所有秘闻将被焚毁。')) return;
+    if (!window.confirm(`确定要重置${T.timeline}吗？所有死者将复生，所有秘闻将被焚毁。`)) return;
     reset();
     setCard(null); setTarget(null); setSession(null); setChron(null);
     setPhase('draw');
@@ -72,7 +79,7 @@ function Game() {
 
   return (
     <div className="relative z-10 flex min-h-full flex-col">
-      <Header world={world} llmOn={llm.enabled && !!llm.apiKey}
+      <Header world={world} onGate={onGate} llmOn={llm.enabled && !!llm.apiKey}
         onCodex={() => setPanel('codex')} onLedger={() => setPanel('ledger')} onSettings={() => setPanel('settings')} onReset={doReset} />
 
       <main className="flex-1">
@@ -104,7 +111,7 @@ function Game() {
       )}
 
       <footer className="relative z-10 py-3 text-center text-[11px] tracking-widest text-parchment/30">
-        苏丹宴会 · 睡前五分钟 · 一夜一卡，折断或被折断
+        {T.gameTitle} · {T.tagline}
       </footer>
 
       <Codex world={world} open={panel === 'codex'} onClose={() => setPanel(null)} />

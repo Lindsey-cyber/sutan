@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { T, PACK } from '../data/active';
 import { useMemo, useRef, useState } from 'react';
 import type { Card, CharId, World } from '../types';
 import { CHAR_MAP } from '../data/characters';
@@ -39,8 +40,8 @@ export function ChooseStage({ world, card, candidates, onPick }: { world: World;
           <SultanCard card={card} width={cardW} />
         </motion.div>
         <div className="max-w-xs text-center text-sm text-parchment/70 sm:text-left">
-          <p className="text-gold">将苏丹卡<b>拖到</b>今夜的猎物身上</p>
-          <p className="mt-1 text-xs text-parchment/50">（或点击宾客卡下方的「递上密旨」）</p>
+          <p className="text-gold">将{T.card}<b>拖到</b>今夜的猎物身上</p>
+          <p className="mt-1 text-xs text-parchment/50">（或点击宾客卡下方的「{T.offer}」）</p>
           <p className="mt-2 text-xs text-red-300/80">留意红字：它们是你过去种下的因果。</p>
         </div>
       </div>
@@ -83,7 +84,7 @@ function NpcCard({ id, world, index, hovered, refCb, onPick }: { id: CharId; wor
             <p key={i} className="text-xs font-semibold leading-snug text-red-400">{h}</p>
           )) : <p className="text-xs text-parchment/40">提示：你们之间尚无因果，今夜是一张白纸。</p>}
         </div>
-        <button className="btn-gold mt-auto rounded py-1.5 text-sm tracking-widest" onClick={onPick}>递上密旨</button>
+        <button className="btn-gold mt-auto rounded py-1.5 text-sm tracking-widest" onClick={onPick}>{T.offer}</button>
       </div>
     </motion.div>
   );
