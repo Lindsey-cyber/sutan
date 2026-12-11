@@ -1,9 +1,13 @@
 import type { CardType } from '../types';
 
 /** 四种苏丹卡的塔罗徽记，绘制在以 (0,0) 为中心、约 ±50 的区域 */
-export function Sigil({ type, color, glow, east }: { type: CardType; color: string; glow: string; east?: boolean }) {
+export function Sigil({ type, color, glow, variant = 'west' }: { type: CardType; color: string; glow: string; variant?: 'west' | 'east' | 'japan' }) {
   const s = { stroke: color, strokeWidth: 2, fill: 'none', strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
-  if (east) {
+  if (variant === 'japan') {
+    const j = JapanSigil({ type, color, glow, s });
+    if (j) return j;
+  }
+  if (variant === 'east') {
     const e = EastSigil({ type, color, glow, s });
     if (e) return e;
   }
@@ -128,5 +132,85 @@ function EastSigil({ type, color, glow, s }: { type: CardType; color: string; gl
       );
     default:
       return null; // lust 沿用花形
+  }
+}
+
+/** 战国徽记：太刀与胁差、椿、小判、裂兜 */
+function JapanSigil({ type, color, glow, s }: { type: CardType; color: string; glow: string; s: Stroke }) {
+  switch (type) {
+    case 'kill':
+      return (
+        <g>
+          <circle cx={0} cy={-6} r={40} fill="#f5f5f4" opacity={0.08} />
+          <circle cx={14} cy={-26} r={14} fill={glow} opacity={0.25} />
+          {/* 太刀（弧刃）与胁差交叉 */}
+          <g transform="rotate(-38)">
+            <path d="M -3 -56 Q 4 -20 3 26 L -3 26 Q -2 -20 -7 -54 Z" {...s} fill="#e7e5e4" strokeWidth={1.2} />
+            <rect x={-8} y={26} width={11} height={4} fill={color} />
+            <rect x={-5} y={30} width={6} height={26} {...s} fill="#1c1917" strokeWidth={1.2} />
+            {[34, 40, 46, 52].map((y) => <path key={y} d={`M -5 ${y} l 6 3`} stroke={color} strokeWidth={0.8} />)}
+          </g>
+          <g transform="rotate(38)">
+            <path d="M -2 -36 Q 3 -10 2 18 L -3 18 Q -2 -10 -5 -34 Z" {...s} fill="#d6d3d1" strokeWidth={1.2} />
+            <rect x={-6} y={18} width={9} height={3} fill={color} />
+            <rect x={-4} y={21} width={5} height={18} {...s} fill="#1c1917" strokeWidth={1.2} />
+          </g>
+          <path d="M 0 40 Q -6 50 0 56 Q 6 50 0 40 Z" fill="#dc2626" />
+          {/* 三方台 */}
+          <path d="M -26 58 L 26 58 L 22 64 L -22 64 Z" {...s} strokeWidth={1.2} fill="#1c1917" />
+        </g>
+      );
+    case 'lust':
+      return (
+        <g>
+          <circle r={44} fill={glow} opacity={0.1} />
+          {/* 椿：五片圆瓣 + 金蕊 */}
+          {[0, 72, 144, 216, 288].map((a) => (
+            <g key={a} transform={`rotate(${a})`}>
+              <path d="M 0 -4 C 20 -12 24 -38 0 -40 C -24 -38 -20 -12 0 -4 Z" {...s} fill="#3b0718" />
+              <path d="M 0 -10 C 10 -16 12 -30 0 -32" stroke={glow} strokeWidth={0.8} fill="none" opacity={0.5} />
+            </g>
+          ))}
+          <circle r={11} fill="#fde68a" />
+          {[0, 40, 80, 120, 160, 200, 240, 280, 320].map((a) => (
+            <circle key={a} cx={Math.cos((a * Math.PI) / 180) * 8} cy={Math.sin((a * Math.PI) / 180) * 8} r={1.6} fill="#ca8a04" />
+          ))}
+          {/* 落瓣 */}
+          <path d="M 34 44 C 42 40 48 46 42 52 C 36 54 32 50 34 44 Z" fill={color} opacity={0.8} />
+          <path d="M -40 40 C -34 36 -28 42 -34 48 Z" fill={color} opacity={0.6} />
+        </g>
+      );
+    case 'luxury':
+      return (
+        <g>
+          <circle r={46} fill={glow} opacity={0.1} />
+          {/* 小判金币：椭圆、刻纹 */}
+          {[[-20, -12, -14], [16, -20, 12], [0, 16, 0]].map(([x, y, r], i) => (
+            <g key={i} transform={`translate(${x} ${y}) rotate(${r})`}>
+              <ellipse rx={15} ry={24} {...s} fill={i === 2 ? color : '#2b1f05'} />
+              {[-12, -4, 4, 12].map((dy) => <path key={dy} d={`M -9 ${dy} L 9 ${dy}`} stroke={i === 2 ? '#2b1f05' : color} strokeWidth={0.8} opacity={0.7} />)}
+              <rect x={-4} y={-18} width={8} height={6} fill="none" stroke={i === 2 ? '#2b1f05' : color} strokeWidth={0.8} />
+            </g>
+          ))}
+          <path d="M -46 48 L -30 48 M 30 48 L 46 48" stroke={glow} strokeWidth={1.5} />
+        </g>
+      );
+    case 'conquer':
+      return (
+        <g>
+          <circle r={46} fill={glow} opacity={0.08} />
+          {/* 兜：钵、吹返、新月前立（断裂） */}
+          <path d="M -30 10 Q -30 -30 0 -32 Q 30 -30 30 10 Z" {...s} fill="#1c1917" />
+          {[-20, -10, 0, 10, 20].map((x) => <path key={x} d={`M ${x} -30 Q ${x * 1.1} -10 ${x * 1.2} 10`} stroke={color} strokeWidth={0.7} />)}
+          <path d="M -30 10 L -46 4 L -42 18 L -30 16 Z M 30 10 L 46 4 L 42 18 L 30 16 Z" {...s} fill={color} />
+          <path d="M -38 16 Q 0 34 38 16 L 34 26 Q 0 42 -34 26 Z" {...s} fill="#1c1917" />
+          {/* 新月前立，右角断开 */}
+          <path d="M -26 -40 Q 0 -20 14 -44" stroke={glow} strokeWidth={4} fill="none" strokeLinecap="round" />
+          <path d="M 20 -52 L 30 -62" stroke={glow} strokeWidth={4} strokeLinecap="round" />
+          <path d="M 4 -32 L -2 -14 L 6 -2 L -2 12" stroke="#0B090C" strokeWidth={3} fill="none" />
+          <path d="M 4 -32 L -2 -14 L 6 -2 L -2 12" stroke={glow} strokeWidth={1} fill="none" />
+          <path d="M -26 50 Q 0 42 26 50" {...s} strokeWidth={1.5} />
+        </g>
+      );
   }
 }

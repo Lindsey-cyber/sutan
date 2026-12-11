@@ -26,9 +26,9 @@ export function Header({ world, llmOn, onGate, onCodex, onLedger, onSettings, on
             </svg>
           ))}
         </span>
-        <span className="hidden text-xs text-parchment/40 sm:inline">存活 {aliveIds(world).length}/8 · {llmOn ? 'LLM裁判' : '本地裁判'}</span>
+        <span className="hidden text-xs text-parchment/40 lg:inline">存活 {aliveIds(world).length}/8 · {llmOn ? 'LLM裁判' : '本地裁判'}</span>
       </div>
-      <nav className="flex flex-wrap gap-1.5">
+      <nav className="hidden flex-wrap gap-1.5 sm:flex">
         <button className={btn} onClick={() => { sfx.click(); onGate(); }}>换个故事</button>
         <button className={btn} onClick={() => { sfx.click(); onCodex(); }}>{T.codex}</button>
         <button className={btn} onClick={() => { sfx.click(); onLedger(); }}>{T.ledger}</button>

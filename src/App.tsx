@@ -17,6 +17,7 @@ import { Dawn } from './components/Dawn';
 import { Codex, Ledger } from './components/Books';
 import { Settings } from './components/Settings';
 import { Gate } from './components/Gate';
+import { MobileTabs } from './components/MobileTabs';
 import { installPack, rememberPack, savedPackId } from './worlds';
 import { T } from './data/active';
 import { GameOver } from './components/GameOver';
@@ -82,7 +83,7 @@ function Game({ onGate }: { onGate: () => void }) {
       <Header world={world} onGate={onGate} llmOn={llm.enabled && !!llm.apiKey}
         onCodex={() => setPanel('codex')} onLedger={() => setPanel('ledger')} onSettings={() => setPanel('settings')} onReset={doReset} />
 
-      <main className="flex-1">
+      <main className="flex-1 pb-16 sm:pb-0">
         <AnimatePresence mode="wait">
           <motion.div key={phase + (phase === 'draw' ? world.day : '')} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
             {phase === 'draw' && (
@@ -110,13 +111,14 @@ function Game({ onGate }: { onGate: () => void }) {
         <BreakRitual card={card} onDone={() => finish(session, true)} />
       )}
 
-      <footer className="relative z-10 py-3 text-center text-[11px] tracking-widest text-parchment/30">
+      <footer className="relative z-10 hidden py-3 sm:block text-center text-[11px] tracking-widest text-parchment/30">
         {T.gameTitle} · {T.tagline}
       </footer>
 
       <Codex world={world} open={panel === 'codex'} onClose={() => setPanel(null)} />
       <Ledger world={world} open={panel === 'ledger'} onClose={() => setPanel(null)} />
-      {panel === 'settings' && <Settings open value={llm} onChange={setLLM} onClose={() => setPanel(null)} />}
+      {panel === 'settings' && <Settings open value={llm} onChange={setLLM} onReset={doReset} onClose={() => setPanel(null)} />}
+      {phase !== 'ritual' && <MobileTabs onGate={onGate} onCodex={() => setPanel('codex')} onLedger={() => setPanel('ledger')} onSettings={() => setPanel('settings')} />}
     </div>
   );
 }

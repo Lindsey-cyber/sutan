@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { DEFAULT_LLM, saveLLM, type LLMSettings } from '../engine/judge-llm';
 import { Modal } from './ui';
+import { isMuted, setMuted } from '../audio/synth';
 
 const PRESETS = [
   { name: 'DeepSeek', baseURL: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },
   { name: 'OpenAI', baseURL: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
 ];
 
-export function Settings({ open, onClose, value, onChange }: { open: boolean; onClose: () => void; value: LLMSettings; onChange: (s: LLMSettings) => void }) {
+export function Settings({ open, onClose, value, onChange, onReset }: { open: boolean; onClose: () => void; value: LLMSettings; onChange: (s: LLMSettings) => void; onReset: () => void }) {
+  const [muted, setM] = useState(isMuted());
   const [v, setV] = useState(value);
   const [test, setTest] = useState('');
   const set = (p: Partial<LLMSettings>) => setV((x) => ({ ...x, ...p }));
@@ -43,6 +45,10 @@ export function Settings({ open, onClose, value, onChange }: { open: boolean; on
         <button className="rounded border border-gold/40 px-3 py-1.5 text-sm hover:bg-gold/10" onClick={ping} disabled={!v.apiKey}>测试连接</button>
         <span className="flex-1 truncate text-xs text-parchment/60">{test}</span>
         <button className="btn-gold rounded px-5 py-1.5 text-sm" onClick={save}>保存</button>
+      </div>
+      <div className="mt-5 flex gap-2 border-t border-gold/20 pt-4 sm:hidden">
+        <button className="flex-1 rounded border border-gold/40 py-2 text-sm" onClick={() => { setMuted(!muted); setM(!muted); }}>{muted ? '开启音效' : '关闭音效'}</button>
+        <button className="flex-1 rounded border border-red-800 py-2 text-sm text-red-300" onClick={() => { onClose(); onReset(); }}>重置时间线</button>
       </div>
     </Modal>
   );

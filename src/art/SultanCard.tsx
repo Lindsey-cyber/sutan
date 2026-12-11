@@ -46,7 +46,7 @@ export function SultanCard({ card, width = 220, className = '', back = false }: 
           </g>
         ))}
         {/* 罗马数字 */}
-        <text x={120} y={46} textAnchor="middle" fontFamily={PACK.sigil === 'east' ? '"Ma Shan Zheng", "Noto Serif SC", serif' : 'Cinzel, serif'} fontSize={PACK.sigil === 'east' ? 22 : 20} fill={`url(#${gid}-gold)`} letterSpacing={4}>{m.numeral}</text>
+        <text x={120} y={46} textAnchor="middle" fontFamily={PACK.sigil === 'west' ? 'Cinzel, serif' : PACK.titleFont} fontSize={PACK.sigil === 'west' ? 20 : 22} fill={`url(#${gid}-gold)`} letterSpacing={4}>{m.numeral}</text>
         <path d="M 70 54 L 170 54" stroke={`url(#${gid}-gold)`} strokeWidth={0.8} />
         {/* 拱门 */}
         <path d="M 40 290 L 40 140 Q 40 70 120 66 Q 200 70 200 140 L 200 290 Z" fill={`url(#${gid}-arch)`} stroke={`url(#${gid}-gold)`} strokeWidth={1.4} />
@@ -56,13 +56,13 @@ export function SultanCard({ card, width = 220, className = '', back = false }: 
           <path key={i} transform={`translate(${x} ${y}) scale(${0.6 + (i % 3) * 0.25})`} d="M 0 -5 L 1.2 -1.2 L 5 0 L 1.2 1.2 L 0 5 L -1.2 1.2 L -5 0 L -1.2 -1.2 Z" fill="#f6e7a8" opacity={0.8} />
         ))}
         <g transform="translate(120 186) scale(1.15)">
-          <Sigil type={card.type} color={m.frame} glow={m.glow} east={PACK.sigil === 'east'} />
+          <Sigil type={card.type} color={m.frame} glow={m.glow} variant={PACK.sigil} />
         </g>
         {/* 卡名横幅 */}
         <path d="M 26 304 L 214 304 L 204 320 L 214 336 L 26 336 L 36 320 Z" fill="#0B090C" stroke={`url(#${gid}-gold)`} strokeWidth={1.2} />
         <text x={120} y={326} textAnchor="middle" fontFamily="Noto Serif SC, serif" fontWeight={900} fontSize={17} fill="#f3e3a6" letterSpacing={2}>{m.name}·{card.title}</text>
         {/* 品级 */}
-        <text x={120} y={358} textAnchor="middle" fontFamily="Noto Serif SC, serif" fontSize={11} fill={r.color} letterSpacing={6}>{r.name}{PACK.sigil === 'east' ? '密诏' : '密旨'}</text>
+        <text x={120} y={358} textAnchor="middle" fontFamily="Noto Serif SC, serif" fontSize={11} fill={r.color} letterSpacing={6}>{r.name}{T.decree.slice(-2)}</text>
         <g transform="translate(120 372)">
           {Array.from({ length: layers }).map((_, i) => (
             <path key={i} transform={`translate(${(i - (layers - 1) / 2) * 14} 0)`} d="M 0 -5 L 4 0 L 0 5 L -4 0 Z" fill={r.color} />

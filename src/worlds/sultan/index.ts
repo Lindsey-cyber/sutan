@@ -11,6 +11,8 @@ export const SULTAN: WorldPack = {
   titleFont: 'var(--font-serif)',
   gate: {
     emblem: 'arch', era: '波斯 · 一千零一夜',
+    hook: '在苏丹厌倦之前，折断今夜的欲望。',
+    tags: ['波斯', '宫廷', '塔罗', '一千零一夜'],
     blurb: '黄金穹顶下的夜宴。宠妃、宰相、断臂将军与禁欲祭司，围坐在苏丹的长桌边，等你递出今夜的密旨。',
     accent: '#D4AF37',
   },

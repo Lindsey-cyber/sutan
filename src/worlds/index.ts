@@ -1,12 +1,13 @@
 import type { WorldPack } from './types';
 import { SULTAN } from './sultan';
 import { JIUCHONG } from './jiuchong';
+import { SHURA } from './shura';
 import { installCharacters } from '../data/characters';
 import { installScripts } from '../data/scripts';
 import { installCards } from '../data/cards';
 import { installActive } from '../data/active';
 
-export const PACKS: WorldPack[] = [SULTAN, JIUCHONG];
+export const PACKS: WorldPack[] = [SULTAN, JIUCHONG, SHURA];
 const KEY = 'sb-pack';
 
 export function installPack(id: string) {

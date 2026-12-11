@@ -58,8 +58,14 @@ export interface WorldPack {
   cards: Record<CardType, CardFlavor>;
   ink: string;
   /** 徽记风格：west 塔罗 / east 东方 */
-  sigil: 'west' | 'east';
+  sigil: 'west' | 'east' | 'japan';
   /** 标题字体 */
   titleFont: string;
-  gate: { emblem: 'arch' | 'pavilion'; blurb: string; era: string; accent: string };
+  gate: {
+    emblem: 'arch' | 'pavilion' | 'castle';
+    /** 一句钩子文案 */
+    hook: string;
+    tags: string[];
+    blurb: string; era: string; accent: string;
+  };
 }

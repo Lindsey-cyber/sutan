@@ -49,13 +49,39 @@ function Pavilion({ color }: { color: string }) {
   );
 }
 
+function Castle({ color }: { color: string }) {
+  return (
+    <svg viewBox="0 0 200 140" className="h-28 w-auto">
+      <defs><radialGradient id="gc" cx="50%" cy="60%" r="60%"><stop offset="0%" stopColor={color} stopOpacity={0.4} /><stop offset="100%" stopColor={color} stopOpacity={0} /></radialGradient></defs>
+      <rect width={200} height={140} fill="url(#gc)" />
+      <circle cx={150} cy={28} r={14} fill="#f5e6b8" opacity={0.9} />
+      {/* 天守：三重屋顶 + 石垣 */}
+      <path d="M 50 128 L 60 96 L 140 96 L 150 128 Z" fill="#1c1917" stroke="#a8a29e" strokeWidth={0.8} />
+      {[104, 112, 120].map((y) => <path key={y} d={`M ${56 - (y - 96) * 0.15} ${y} L ${144 + (y - 96) * 0.15} ${y}`} stroke="#57534e" strokeWidth={0.6} />)}
+      <rect x={70} y={78} width={60} height={18} fill="#f5f5f4" opacity={0.85} />
+      <path d="M 54 80 Q 80 74 84 66 L 116 66 Q 120 74 146 80 Q 126 80 120 76 L 80 76 Q 74 80 54 80 Z" fill="#0c0a09" stroke="#D4AF37" strokeWidth={1} />
+      <rect x={78} y={54} width={44} height={12} fill="#f5f5f4" opacity={0.85} />
+      <path d="M 64 56 Q 84 50 88 42 L 112 42 Q 116 50 136 56 Q 120 56 114 52 L 86 52 Q 80 56 64 56 Z" fill="#0c0a09" stroke="#D4AF37" strokeWidth={1} />
+      <rect x={86} y={32} width={28} height={10} fill="#f5f5f4" opacity={0.85} />
+      <path d="M 76 34 Q 90 30 92 22 L 108 22 Q 110 30 124 34 Q 112 34 108 30 L 92 30 Q 88 34 76 34 Z" fill="#0c0a09" stroke="#D4AF37" strokeWidth={1} />
+      <path d="M 96 22 Q 100 14 104 22" stroke="#D4AF37" strokeWidth={1.5} fill="none" />
+      {[82, 94, 106, 118].map((x) => <rect key={x} x={x - 2} y={82} width={4} height={6} fill="#0c0a09" />)}
+      {/* 樱瓣 */}
+      {[[30, 40], [44, 70], [170, 60], [24, 96], [176, 104], [160, 86]].map(([x, y], i) => (
+        <path key={i} transform={`translate(${x} ${y}) rotate(${i * 50})`} d="M 0 0 C 3 -3 6 -1 4 3 C 2 5 -1 3 0 0 Z" fill="#fbcfe8" opacity={0.85} />
+      ))}
+      <path d="M 10 132 L 190 132" stroke={color} strokeWidth={1.5} />
+    </svg>
+  );
+}
+
 export function Gate({ onPick }: { onPick: (id: string) => void }) {
   return (
     <div className="relative z-10 flex min-h-full flex-col items-center justify-center gap-6 px-4 py-10">
       <motion.p className="text-center text-sm tracking-[0.6em] text-parchment/60" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
         睡 前 五 分 钟 · 选 择 你 今 夜 赴 宴 之 地
       </motion.p>
-      <div className="grid w-full max-w-5xl gap-6 md:grid-cols-2">
+      <div className="grid w-full max-w-6xl gap-5 md:grid-cols-3">
         {PACKS.map((p, i) => {
           const info = savedInfo(p);
           return (
@@ -65,22 +91,29 @@ export function Gate({ onPick }: { onPick: (id: string) => void }) {
               initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.15 }}
               onClick={() => { sfx.reveal(); onPick(p.id); }}>
               <div className="pointer-events-none absolute inset-0 opacity-0 transition group-hover:opacity-100" style={{ background: `radial-gradient(circle at 50% 30%, ${p.gate.accent}22, transparent 70%)` }} />
-              {p.gate.emblem === 'arch' ? <Arch color={p.gate.accent} /> : <Pavilion color={p.gate.accent} />}
-              <h2 className="gold-text text-4xl font-black tracking-[0.25em]" style={{ fontFamily: p.titleFont }}>{p.terms.gameTitle}</h2>
+              {p.gate.emblem === 'arch' ? <Arch color={p.gate.accent} /> : p.gate.emblem === 'castle' ? <Castle color={p.gate.accent} /> : <Pavilion color={p.gate.accent} />}
+              <h2 className="gold-text text-3xl font-black tracking-[0.2em] lg:text-4xl" style={{ fontFamily: p.titleFont }}>{p.terms.gameTitle}</h2>
               <p className="text-xs tracking-[0.4em]" style={{ color: p.gate.accent }}>{p.gate.era}</p>
-              <p className="max-w-sm text-sm leading-7 text-parchment/75">{p.gate.blurb}</p>
+              <p className="text-lg font-bold leading-snug text-parchment">「{p.gate.hook}」</p>
+              <p className="max-w-sm text-[13px] leading-6 text-parchment/65">{p.gate.blurb}</p>
+              <div className="flex flex-wrap justify-center gap-1.5">
+                {p.gate.tags.map((t) => (
+                  <span key={t} className="rounded-full border px-2.5 py-0.5 text-[11px]" style={{ borderColor: `${p.gate.accent}66`, color: p.gate.accent }}>{t}</span>
+                ))}
+              </div>
               <div className="mt-1 flex -space-x-2">
                 {p.characters.map((c) => (
                   <Portrait key={c.id} c={c} className="h-11 w-10 rounded-full border border-gold/40 ring-2 ring-obsidian" />
                 ))}
               </div>
-              <span className="btn-gold mt-2 rounded px-8 py-2 tracking-[0.4em]">{info ? '继续这段时间线' : '踏入此夜'}</span>
+              <span className="btn-gold mt-2 rounded-full px-8 py-2 tracking-[0.4em]">{info ? '继续这段时间线' : '踏入此夜'}</span>
+              <span className="text-[11px] text-parchment/40">8 位宾客 · 32 种结局 · 约 5 分钟一夜 · 无需注册</span>
               {info && <span className="text-xs text-red-300/80">{info}</span>}
             </motion.button>
           );
         })}
       </div>
-      <p className="text-center text-xs text-parchment/40">两个世界的时间线各自独立保存，可随时从顶栏「换个故事」回到这里。</p>
+      <p className="text-center text-xs text-parchment/40">每个世界的时间线各自独立保存，可随时从顶栏「换个故事」回到这里。</p>
     </div>
   );
 }

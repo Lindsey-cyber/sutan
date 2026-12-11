@@ -28,7 +28,8 @@ export interface Character {
   relations: Relation[];
   palette: { main: string; accent: string };
   headwear: 'tiara' | 'turban' | 'helmet' | 'hood' | 'crown' | 'veil' | 'cap' | 'mask'
-    | 'phoenix' | 'futou' | 'daoguan' | 'jadecrown';
+    | 'phoenix' | 'futou' | 'daoguan' | 'jadecrown'
+    | 'kanzashi' | 'eboshi' | 'kabuto' | 'zukin' | 'chonmage' | 'hachigane';
 }
 
 /** 预设策略选项（剧本数据） */

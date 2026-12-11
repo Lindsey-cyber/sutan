@@ -109,6 +109,69 @@ const HEADWEAR: Record<Character['headwear'], (c: string, a: string) => ReactEle
       <path d="M 134 70 Q 142 110 136 150" stroke="#120a0a" strokeWidth={8} fill="none" strokeLinecap="round" />
     </g>
   ),
+  kanzashi: (c, a) => (
+    <g>
+      {/* 垂髪 + 簪 + 椿 */}
+      <path d="M 64 70 Q 60 30 100 26 Q 140 30 136 70 Q 120 52 100 52 Q 80 52 64 70 Z" fill="#0d0a0c" />
+      <path d="M 66 70 Q 54 130 62 196 M 134 70 Q 146 130 138 196" stroke="#0d0a0c" strokeWidth={14} fill="none" strokeLinecap="round" />
+      <path d="M 120 40 L 150 22" stroke={a} strokeWidth={2} />
+      {[0, 6, 12].map((d) => <line key={d} x1={148 + d * 0.3} y1={24} x2={148 + d * 0.3} y2={34 + d} stroke={a} strokeWidth={0.8} />)}
+      <circle cx={118} cy={42} r={7} fill={c} /><circle cx={118} cy={42} r={2.4} fill="#fde68a" />
+      <path d="M 92 118 Q 100 121 108 118" stroke="#b91c1c" strokeWidth={2} fill="none" />
+    </g>
+  ),
+  eboshi: (c, a) => (
+    <g>
+      {/* 立乌帽子 */}
+      <path d="M 70 62 Q 70 42 84 34 L 118 6 Q 128 14 124 30 Q 134 44 130 62 Z" fill="#0c0a09" stroke={a} strokeWidth={0.8} />
+      <path d="M 84 34 Q 104 40 124 30" stroke={a} strokeWidth={0.8} fill="none" opacity={0.6} />
+      <path d="M 70 62 L 130 62" stroke={c} strokeWidth={3} />
+      <path d="M 86 116 Q 100 132 114 116" stroke="#1a120a" strokeWidth={3} fill="none" />
+      <path d="M 96 126 L 100 140 L 104 126" fill="#1a120a" />
+    </g>
+  ),
+  kabuto: (c, a) => (
+    <g>
+      {/* 兜：钵 + 吹返 + 新月前立 */}
+      <path d="M 62 78 Q 60 34 100 30 Q 140 34 138 78 L 126 74 L 126 62 Q 100 56 74 62 L 74 74 Z" fill={c} stroke={a} strokeWidth={1.2} />
+      {[80, 90, 100, 110, 120].map((x) => <path key={x} d={`M ${x} 34 Q ${x} 46 ${x} 60`} stroke={a} strokeWidth={0.6} opacity={0.6} />)}
+      <path d="M 62 70 L 44 62 L 48 80 L 62 80 Z M 138 70 L 156 62 L 152 80 L 138 80 Z" fill={c} stroke={a} strokeWidth={1} />
+      <path d="M 70 28 Q 100 46 130 28" stroke="#fde68a" strokeWidth={4} fill="none" strokeLinecap="round" />
+      <path d="M 74 100 L 92 104 M 126 100 L 108 104" stroke="#7f1d1d" strokeWidth={2} />
+      <path d="M 84 120 Q 100 136 116 120" stroke="#2a2420" strokeWidth={7} fill="none" />
+    </g>
+  ),
+  zukin: (c, a) => (
+    <g>
+      {/* 僧侣：剃发 + 袈裟 + 念珠 */}
+      <ellipse cx={100} cy={70} rx={33} ry={26} fill="#3a2a24" />
+      <path d="M 70 64 Q 100 40 130 64" stroke="#000" strokeOpacity={0.25} strokeWidth={2} fill="none" />
+      <path d="M 40 220 L 70 150 L 120 220 Z" fill={a} opacity={0.75} />
+      <path d="M 70 150 L 130 220" stroke={c} strokeWidth={6} />
+      {Array.from({ length: 11 }).map((_, i) => <circle key={i} cx={78 + i * 4.5} cy={160 + Math.sin(i / 3) * 6} r={2.4} fill="#7c2d12" />)}
+    </g>
+  ),
+  chonmage: (c, a) => (
+    <g>
+      {/* 月代 + 丁髷 */}
+      <path d="M 66 70 Q 66 50 74 46 L 126 46 Q 134 50 134 70 Q 120 60 100 60 Q 80 60 66 70 Z" fill="#0d0a0a" />
+      <path d="M 74 46 Q 100 38 126 46" fill="#3a2a24" />
+      <path d="M 94 42 Q 100 18 112 26 Q 106 30 104 42 Z" fill="#0d0a0a" />
+      <path d="M 96 36 L 108 36" stroke={a} strokeWidth={2} />
+      <path d="M 92 118 Q 100 116 110 120" stroke="#000" strokeOpacity={0.6} strokeWidth={1.4} fill="none" />
+    </g>
+  ),
+  hachigane: (c, a) => (
+    <g>
+      {/* 乱发 + 钵卷 + 额前铁片 */}
+      <path d="M 64 76 Q 58 36 100 32 Q 142 36 136 76 L 130 62 L 124 74 L 116 58 L 108 70 L 100 56 L 92 70 L 84 58 L 76 74 L 70 62 Z" fill="#0d0a0a" />
+      <path d="M 64 66 Q 100 56 136 66 L 136 74 Q 100 64 64 74 Z" fill="#e7e5e4" />
+      <rect x={90} y={60} width={20} height={9} fill="#57534e" stroke={a} strokeWidth={0.8} />
+      <path d="M 136 70 L 150 86 L 146 92" stroke="#e7e5e4" strokeWidth={4} fill="none" />
+      <path d="M 74 90 L 90 92 M 110 92 L 126 90" stroke="#0a0a0a" strokeWidth={3} />
+      <path d="M 116 104 L 124 116" stroke="#7f1d1d" strokeWidth={1.5} />
+    </g>
+  ),
   mask: (c, a) => (
     <g>
       <path d="M 62 64 Q 64 30 100 30 Q 136 30 138 64 Q 120 50 100 52 Q 80 50 62 64 Z" fill={c} stroke={a} strokeWidth={1} />

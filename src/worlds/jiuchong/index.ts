@@ -11,6 +11,8 @@ export const JIUCHONG: WorldPack = {
   titleFont: '"Ma Shan Zheng", var(--font-serif)',
   gate: {
     emblem: 'pavilion', era: '大胤 · 九重宫阙',
+    hook: '更漏滴尽之前，撬开一个人的软肋。',
+    tags: ['东方', '宫闱', '权谋', '唐宋'],
     blurb: '朱墙之内，宫灯彻夜。贵妃、权相、独臂将军与无欲国师，在天子的夜宴上各怀鬼胎，等你展开今夜的密诏。',
     accent: '#c2410c',
   },
