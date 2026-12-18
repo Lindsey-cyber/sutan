@@ -2,3 +2,11 @@ node_modules
 dist
 .vercel
 *.log
+# render outputs and caches: never commit (see render/README.md)
+render/out/
+render/assets/
+render/work/
+*.blend
+*.blend1
+*.exr
+*.mp4
