@@ -31,4 +31,11 @@ function devApi(): Plugin {
   };
 }
 
-export default defineConfig({ plugins: [react(), tailwindcss(), devApi()] });
+export default defineConfig({
+  plugins: [react(), tailwindcss(), devApi()],
+  build: {
+    rollupOptions: {
+      input: { main: 'index.html', nook: 'nook.html' },
+    },
+  },
+});

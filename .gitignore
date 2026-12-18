@@ -10,3 +10,7 @@ render/work/
 *.blend1
 *.exr
 *.mp4
+render/__pycache__/
+
+# baked 3D scenes: served from public/ but uploaded at deploy time, not committed
+public/nook/*.glb
