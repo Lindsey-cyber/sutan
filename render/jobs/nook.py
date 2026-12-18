@@ -31,6 +31,8 @@ else:
     # glass + condensation bead + ice + liquid stacks many transmission events; 8 total turns them black
     sc.cycles.max_bounces = 24; sc.cycles.transmission_bounces = 20; sc.cycles.transparent_max_bounces = 24
     sc.cycles.glossy_bounces = 12
+    if A.get("bvh2"):   # Embree (CPU) occasionally segfaults while uploading geometry; Cycles' own BVH avoids it
+        sc.cycles.debug_bvh_layout = "BVH2"
 look("AgX - Base Contrast", exposure=float(A.get("exposure", "0.6")))
 
 # ------------------------------------------------------------------ dimensions

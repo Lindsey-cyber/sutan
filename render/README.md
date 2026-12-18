@@ -18,6 +18,8 @@ PYTHONPATH=render blender -b --python-use-system-env --factory-startup -P render
   **每个镜头单独开一个 Blender 进程**：同一进程里连续换机位，Blender 4.2 的 Embree 偶尔会段错误。
 - 预览：`--res 960x540 --samples 32`（CPU 4 核约 1.5–2 分钟一张）。
 - 构图检查：`--engine workbench`（需要 EGL；没有显卡时装 `libegl1 libegl-mesa0 libgl1-mesa-dri` 也能跑）。
+- 出现段错误（CPU 上的 Embree 偶发）时加 `--bvh2 1`。
+- 第一次交付用的命令：中景 `--shot mid --beads 30000 --drops 1500`，近景 `--shot close`，特写 `--shot rain`，都是 `--res 1920x1080 --samples 128`。
 - 常用旋钮：`--lamp`（台灯功率，默认 120）、`--exposure`（默认 0.6）、`--haze`（雾密度，默认 0.014）、
   `--citylum`（窗外城市亮度，默认 0.55）、`--fstop`（中景光圈，默认 1.8）、`--beads/--drops/--runs`（窗上雨滴数量）。
 
